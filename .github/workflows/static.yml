@@ -1,6 +1,5 @@
 
-# Deploy Mango Shop to GitHub Pages
-name: Deploy Mango Shop
+name: Deploy Mango Shop to Pages
 
 on:
   push:
@@ -27,24 +26,20 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # Download repository
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: main
           fetch-depth: 0
 
-      # Configure GitHub Pages
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      # Upload website files
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
 
-      # Deploy website
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
